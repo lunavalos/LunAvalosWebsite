@@ -1,0 +1,31 @@
+// S P E C I A L •  F O N T S
+
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: normal;
+  font-display: swap;
+  src: url('/resources/fonts/Lato-Light.woff2') format('woff2'),
+       url('/resources/fonts/Lato-Light.woff') format('woff'),
+       url('/resources/fonts/Lato-Light.ttf')  format('truetype')
+}
+
+@font-face {
+  font-family: 'Lato';
+  font-style: italic;
+  font-weight: normal;
+  font-display: swap;
+  src: url('/resources/fonts/Lato-LightItalic.woff2') format('woff2'),
+       url('/resources/fonts/Lato-LightItalic.woff') format('woff'),
+       url('/resources/fonts/Lato-LightItalic.ttf')  format('truetype')
+}
+
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: bold;
+  font-display: swap;
+  src: url('/resources/fonts/Lato-Bold.woff2') format('woff2'),
+       url('/resources/fonts/Lato-Bold.woff') format('woff'),
+       url('/resources/fonts/Lato-Bold.ttf')  format('truetype')
+}

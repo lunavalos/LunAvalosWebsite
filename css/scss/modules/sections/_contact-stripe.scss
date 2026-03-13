@@ -1,0 +1,179 @@
+// C O N T A C T • F O R M
+
+#contacto {
+    background-color: #f1f3f4;
+    border: 1px solid #eaeaea;
+    border-width: 1px 0;
+    
+    #contacto-page & {
+        background-color: #ffffff;
+    }
+    
+    .title {
+        font-size: 2rem;
+    }
+    
+    .bluecard {
+
+        img {
+            margin-bottom: 1.5rem;
+        }
+
+        a {
+            color: #ffffff;
+        }
+
+        address a {
+            display: block;
+            text-decoration: none;
+            font-weight: normal;
+        }
+        
+        .icon {
+            display: inline-flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            border: 2px solid #ffffff;
+            border-radius: 100%;
+            width: 36px;
+            height: 36px;
+            font-size: 0.8rem;
+            color: #ffffff;
+            margin: 4px;
+            
+            &:hover {
+                background-color: #ffffff;
+                color: $link-color-2;
+            }
+        }
+    }
+
+    .flex-align-items-center {
+        align-items: center;
+    }
+
+    .input,
+    .textarea {
+        position: relative;
+        margin: 10px;
+        
+        label {
+            display: block;
+            color: $link-color-2;
+        }
+
+        input, textarea {
+            display: block;
+            border-width: 0 0 1px;
+            border-color: $link-color-2;
+            background-color: transparent;
+            height: $input-height;
+            
+            &:focus {
+                border-color: $link-color-4;
+            }
+        }
+
+        textarea {
+            border-width: 1px 0;
+            min-height: $textarea-height - 28;
+        }
+
+
+        input[type="checkbox"] {
+            display: inline !important;
+            width: auto !important;
+        }
+    }
+
+    .interests {
+        
+        p {
+            margin: 1rem auto 0.4rem;
+            color: $link-color-2;
+        }
+        
+        label {
+            display: inline-block;
+            transform: none;
+            margin-right: 14px;
+            
+            input[type=checkbox] {
+                display: inline;
+                height: auto;
+            }
+        }
+    }
+
+    #short-form-1,
+    #short-form-2 {
+        max-width: 600px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-areas: 
+        "name"
+        "email"
+        "phone"
+        "interests"
+        "message"
+        "button"
+        "result";
+        
+        grid-template-rows: repeat(3, 92px) auto $textarea-height 92px 1fr;
+        
+        .name {
+            grid-area: name;
+        }
+
+        .email {
+            grid-area: email;
+        }
+
+        .phone {
+            grid-area: phone;
+        }
+
+        .interests {
+            grid-area: interests;
+        }
+
+        .textarea {
+            grid-area: message;
+        }
+
+        .btn-container {
+            margin: auto 10px auto auto;
+            grid-area: button;
+        }
+
+        .result {
+            height: 60px;
+            margin: auto auto auto 10px;
+            grid-area: result;
+            text-align: left;
+        }
+        
+        @include breakpoint(screen 1000px) {
+            grid-template-areas:
+                "name name name name"
+                "email email phone phone"
+                "interests interests interests interests"
+                "message message message message"
+                "result result result  button";
+            grid-template-rows: repeat(2, 92px) auto $textarea-height 92px;
+            grid-template-columns: repeat(2, 1fr) 0.5fr 1.5fr;
+        }
+    }
+}
+
+.fdisclaimer {
+    max-width: 580px;
+    margin: 0 auto;
+    text-align: justify;
+    line-height: 1;
+    
+    strong {
+        font-weight: 700;
+    }
+}

@@ -1,0 +1,186 @@
+// M I X I N S • M O D U L E
+
+// Viewport width/height
+
+@mixin vw-unit($_value, $_breakpoint) {
+
+    font-size: get-vw($_value, $_breakpoint);
+
+    @include breakpoint(screen $_breakpoint) {
+
+        font-size: $_value;
+    }
+}
+
+@mixin vw-height($_value, $_breakpoint) {
+    
+    height: get-vw($_value, $_breakpoint);
+
+    @include breakpoint(screen $_breakpoint) {
+        height: $_value;
+    }
+}
+
+@mixin background-set($_srcset) {
+    background-size: cover !important;
+
+    @if map-has-key($_srcset, 'original') {
+        background: image-url(map-get($_srcset, 'original')) no-repeat center center;
+    }
+
+
+    @each $_src, $_set in $_srcset {
+
+        @media screen and (max-width: $_src) {
+            background: image-url($_set) no-repeat center center;
+        }
+    }
+}
+
+@mixin transition-animation($_properties: (background, color), $_duration: 0.2s, $_timing: ease-out) {
+
+    @if length($_properties) > 1 {
+        transition-property: $_properties;
+        transition-duration: $_duration;
+        transition-timing-function: $_timing;
+
+    } @else {
+        transition: $_properties $_duration $_timing;
+    }
+}
+
+@mixin navigation-hover($style: 01, $bg-color: $link-color-1, $txt-color: #ffffff) {
+    
+    // 01: BOTTOM LINE GROW FROM THE MIDDLE 
+    @if($style == 01) {
+        
+        li a {
+            @include transition-animation(all !important);
+            box-shadow: inset 0 0 0 0 $bg-color;
+
+            &:hover {
+                background-color: transparent !important;
+                color: $bg-color !important;
+                box-shadow: inset 0 -4px 0 0 $bg-color;
+            }
+        }
+
+        .s-transparent & {
+
+            li a:hover {
+                color: $txt-color !important;
+            }
+        }
+
+    }
+
+    // 02: CURTAIN FROM THE MIDDLE 
+    @if($style == 02) {
+
+        li a {
+
+            &:before {
+                @include transition-animation($_properties: (transform, background));
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: transparent;
+                content: '';
+                transform: scaleY(0);
+                z-index: 1;
+            }
+
+            &:hover {
+                background: transparent !important;
+
+                &:before {
+                    background-color: $bg-color;
+                    transform: scaleY(1);
+                }
+            }
+        }
+    }
+
+    // 03: SCALE TO FRONT
+    @if($style == 03) {
+
+        li a { 
+            @include transition-animation(all !important);
+            transform: scale(1, 1) translateY(0);
+
+            &:hover {
+                transform: scale(1.07, 1.07) translateY(.07%);
+            }
+        }
+    }
+
+    // 04: SIDE BRACKETS
+
+    @if($style == 04) {
+
+        li a {
+
+            &:before,
+            &:after {
+                @include transition-animation(all !important);
+                position: absolute;
+                top: 50%;
+                color: currentColor;
+                opacity: 0;
+            }
+
+            &:before {
+                left: 0;
+                content: '[';
+                transform: translate(10px, -50%);
+            }
+
+            &:after {
+                right: 0;
+                content: ']';
+                transform: translate(-10px, -50%);
+            }
+
+            &:hover {
+                background: transparent !important;
+                color: $bg-color !important;
+
+                &:before,
+                &:after {
+                    transform: translate(0, -50%);
+                    opacity: 1;
+                }
+            }
+        }
+    }
+}
+
+@mixin pattern($_pattern: 01) {
+
+    @extend %pattern;
+    
+    @if($_pattern == 01) {
+        
+        &:before {
+            background: image-url('patterns/black-squares.png') repeat top left;
+        }
+    }
+
+    @if($_pattern == 02) {
+        
+        &:before {
+            background: image-url('patterns/bs.png') repeat top left;
+        }
+    }
+
+    @if($_pattern == 03) {
+        
+        &:before {
+            background: image-url('patterns/black-squares.png') repeat top left, image-url('patterns/bs.png') repeat top left;
+        }
+    }
+
+
+}

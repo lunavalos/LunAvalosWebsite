@@ -1,0 +1,27 @@
+// C O L U M N S
+
+
+.cols-wrapper {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: stretch;
+
+    .column {
+        flex-basis: 100%;
+    }
+
+    @include breakpoint(screen $level-2) {
+        --col-gap: 12px;
+        
+        @for $i from 1 through 12 {
+            
+            --col#{$i}-width: (100% / 12) * $i;
+
+            .w-#{$i} {
+                flex-basis: calc(var(--col#{$i}-width) - var(--col-gap, 15px));
+            }
+        }
+    }
+}

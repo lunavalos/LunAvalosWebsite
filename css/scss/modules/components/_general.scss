@@ -1,0 +1,43 @@
+// G E N E R A L • S T Y L E S
+
+body {
+    font-family: $font-1;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: $font-2;
+}
+
+h1 {
+    font-weight: 900;
+}
+
+.subheading {
+    font-family: $font-2;
+    font-weight: 700;
+    
+}
+
+.grecaptcha-badge {
+    opacity: 0;
+}
+
+.video-wrapper {
+    position: relative;
+    width: 100%;
+    min-height: 250px;
+    padding-top: 56%;
+    
+    iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+    }
+}

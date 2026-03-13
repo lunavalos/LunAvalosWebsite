@@ -1,0 +1,387 @@
+// E X T E N D S • M O D U L E
+
+.btn-container,
+%btn-container {
+    position: relative;
+    display: block;
+    margin-top: rems(14px);
+}
+
+.button,
+%button {
+    @include transition-animation($_properties: (background, border-color, color, transform, box-shadow));
+
+    position: relative;
+    display: inline-block;
+    padding: 0.5rem 1.2rem;
+    border-radius: 5px;
+    background: $btn-bg-1;
+    color: $btn-color-1;
+    font-size: rems(11px);
+    font-weight: bold;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: rems(1px);
+
+    &.ghost,
+    %ghost {
+        border: 2px solid $btn-bg-1;
+        background: transparent;
+        color: $btn-bg-1;
+
+        &.white {
+            border-color: #ffffff;
+            color: #ffffff;
+        }
+    }
+
+    &.cta,
+    %cta {
+        font-size: rems(14px);
+
+        @include breakpoint(screen 1000px) {
+
+            font-size: rems(16px);
+        }
+    }
+
+    &:hover {
+        border-color: lighten($btn-bg-1, 6);
+        background-color: lighten($btn-bg-1, 6);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 2px -3px rgba(#000000, 0.35);
+
+        &.ghost,
+        %ghost {
+            border-color: lighten($btn-bg-1, 6);
+            color: $btn-color-1;
+
+            &.white,
+            %white {
+                border-color: $btn-color-1;
+                background-color: $btn-color-1;
+                color: $btn-bg-1;
+            }
+        }
+    }
+}
+
+.w-100 {
+    width: 100%;
+}
+
+.middle {
+    vertical-align: middle;
+}
+
+.text-left {
+    text-align: center;
+
+    @include breakpoint(screen $level-2) {
+        text-align: left;
+    }
+}
+
+.text-right {
+    text-align: center;
+    
+    @include breakpoint(screen $level-2) {
+        text-align: right;
+    }
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-big {
+    font-size: 3em;
+}
+
+.text-shadow,
+%text-shadow {
+    text-shadow: 0 2px 2px rgba(#000000, 0.7), 0 -1px 1px rgba(#000000, 0.35);
+}
+
+.text-secondary {
+    color: #ffffff;
+}
+
+.icon-circle {
+    display: block;
+    width: 60px;
+    height: 60px;
+    border: 4px solid $link-color-1;
+    border-radius: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    color: $link-color-1;
+    margin-bottom: 1rem;
+    font-size: 1.8rem;
+    
+    &.icon-bronze {
+        color: #cd7f32;
+        border-color: #cd7f32;
+    }
+
+    &.icon-silver {
+        color: #c0c0c0;
+        border-color: #c0c0c0;
+    }
+
+    &.icon-gold {
+        color: #cead00;
+        border-color: #cead00;
+    }
+
+    &.icon-platinum {
+        color: #e5e4e2;
+        border-color: #e5e4e2;
+    }
+}
+
+.margin-bottom-base {
+    margin-bottom: $base-gap;
+}
+
+.modal-container {
+    position: relative;
+    width: calc(100% - 50px);
+    max-width: $level-4;
+    margin: auto;
+    background: #ffffff;
+    padding: ($base-gap * 2) $base-gap $base-gap;
+}
+
+.flex-base,
+%flex-base {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.widget,
+%widget {
+    padding: $base-gap 0;
+    margin-bottom: $base-gap;
+
+    h4 {
+        font-size: 1.32rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid #dadada;
+        margin-bottom: 1rem;
+    }
+}
+
+.pattern,
+%pattern {
+    
+    &:before {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        content: '';
+        background: image-url('patterns/black-squares.png') repeat center center;
+    }
+
+    > {
+        z-index: 2;
+    }
+}
+
+
+.bottom-shape {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    z-index: 800;
+    
+    img {
+        display: block;
+        width: 100%;
+        max-height: 100px;
+        height: auto;
+        margin: 0;
+    }
+}
+
+.bordered-col {
+    border: 1px dotted #dadada;
+    border-width: 0 0 1px;
+    
+    @include breakpoint(screen 750px) {
+        border-width: 0 1px 0 0;
+        
+        * {
+            text-align: right;
+        }
+    }
+}
+
+.site-preview {
+    display: block;
+    width: 180px;
+    height: 250px;
+    background-color: #dadada;
+    transform: skew(12deg, -3deg);
+    transition: all ease 0.4s;
+    
+    &:hover {
+        transform: none;
+    }
+}
+
+.dvc-website {
+    position: relative;
+    width: 100%;
+    height: 320px;
+    max-width: 420px;
+    margin: 0 auto;
+    
+    picture {
+        position: absolute;
+        margin: auto;
+        height: auto;
+    }
+
+    .d-desktop {
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .d-laptop {
+        bottom: 0;
+        left: 0;
+        width: 250px;
+        max-width: 70%;
+    }
+
+    .d-tablet {
+        bottom: 0;
+        right: 0;
+        width: 96px;
+        max-width: 25%;
+    }
+
+    .d-mobile {
+        bottom: 0;
+        right: 15%;
+        width: 52px;
+        max-width: 13%;
+    }
+}
+
+.f-wave {
+    position: absolute;
+    bottom: -1px;
+    right: 0;
+    width: 70%;
+    max-width: 800px;
+    height: auto;
+    
+    img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+    }
+}
+
+.twocolsgrid {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    
+    .tcg {
+        flex-basis: 100%;
+    }
+
+    .tgc-1 {
+        border: 1px solid #eaeaea;
+        border-width: 0 0 1px;
+        padding-bottom: 20px;
+        margin-bottom: 30px;
+    }
+
+    @include breakpoint(screen $level-2) {
+        flex-direction: row;
+        align-items: stretch;        
+
+        .tgc-1 {
+            padding-bottom: 0;
+            margin-bottom: 0;
+            border-width: 0 1px 0 0;
+            flex-basis: 50%;
+            padding-right: 40px;
+        }
+
+        .tgc-2 {
+            flex-basis: calc(50% - 40px);
+        }
+    }
+}
+
+// P A C K S • C O L O R S
+
+
+.text-bronze {
+    color: #cd7f32;
+}
+
+.text-silver {
+    color: #c0c0c0;
+}
+
+.text-gold {
+    color: #cead00;
+}
+
+.text-platinum {
+    color: darken(#e5e4e2, 5);
+}
+
+.bg-bronze {
+    background-color: #cd7f32;
+}
+
+.bg-silver {
+    background-color: #c0c0c0;
+}
+
+.bg-gold {
+    background-color: #cead00;
+}
+
+.bg-platinum {
+    background-color: #e5e4e2;
+}
+
+// M A S O N R Y • G R I D 
+
+.masonry-grid {
+    display: inline-grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: auto;
+    grid-gap: $base-gap / 2;
+    align-content: stretch;
+    grid-auto-flow: row;
+    justify-items: start;
+    align-items: start;
+    
+    .masonry-item {
+        
+    }
+}

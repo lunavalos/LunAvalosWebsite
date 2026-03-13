@@ -1,0 +1,17 @@
+// --------------------------------------------
+// M A I N • S C S S • F I L E ----------------
+// --------------------------------------------
+
+@import 'breakpoint';
+
+@import 'settings';
+
+@import 'modules';
+
+@import 'vendor/normalize',
+        'modules/components/general',
+        'vendor/slick-slider-theme';
+
+@import 'vendor/magnific-popup',
+        'vendor/animate-css',
+        'vendor/bootstrap-grid';

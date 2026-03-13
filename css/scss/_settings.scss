@@ -1,0 +1,96 @@
+// S E T T I N G S • F I L E
+
+// V A R I A B L E S • A L L • G L O B A L
+// -------------------------------- B R E A K P O I N T S ------------------------------------
+$level-1: 340px; // phone, or half size tablet
+$level-2: 690px; // tablet
+$level-3: 960px; // landscape tablet, or small laptop
+$level-4: 1200px; // desktop
+$nav-mobile-breakpoint: 820px;
+$base-gap: 25px; // use for general paddings / margins / gaps
+
+// --------------------------- C O L O R S • V A R I A B L E S ------------------------------
+$text-main: #292d38; // Main text color of the entire site
+$bg-main: #ffffff; // Main background color
+$text-secondary: #fbfbfb; // Secondary color, use this when a dark stripe is set, for example.
+$bg-secondary: #193074; // Secondary background color
+$link-color-1: #264ab3; // Main link color
+$link-color-2: #193074; // Secondary link color
+$link-color-3: #6d8efa; // a third color is doable for links
+$link-color-4: #f99f1f;
+$btn-color-1: #ffffff; // Text color for main buttons
+$btn-bg-1: $link-color-2; // Main background color for buttons
+$btn-color-2: $btn-bg-1; // Text color for secondary buttons
+$btn-bg-2: $btn-color-1; // Secondary background for buttons
+$btn-roundness: 4px; // Button Roundness
+$btn-hover-hue: 'light'; // Use dark or light, depending on the buttons color.
+
+$font-1: 'Lato', sans-serif; // special font family
+$font-2: 'Lato', sans-serif; // special font family
+
+
+
+// ------------------------------------- H E A D E R ----------------------------------------
+$color: #ffffff; // If transparent header is selected (if not, font will use $sticky-color variable)
+$sticky-background: $link-color-2; // main header background
+$sticky-color: #ffffff;
+$hpadding: 6px 0; // This determines the height of the header bar on top
+$padding-on-scroll: 3px 0; // This determines the height of the header bar when scrolled
+$logo-width: 110px; // The width of the Logo column.
+
+// --------------------------------- N A V I G A T I O N ------------------------------------
+$top-color: #ffffff;
+$nav-font: $font-2;
+$f-weight: 700;
+$items: 5; // NUMBER OF ELEMENTS IN THE NAVIGATION
+//MOBILE DROPDOWN ELEMENTS
+$dropdown-color: #ffffff; // Color of the items on the mobile menu
+$dropdown-bg: $link-color-1; // Background of the dropdown menu
+$dropdown-hover-color: #ffffff; // HOVER STYLE
+$dropdown-hover-bg: $link-color-2; // HOVER STYLE
+$mobile-breakpoint: $nav-mobile-breakpoint; // the breakpoint between the mobile menu and the desktop menu
+$mobile-only: false; // if true, only shows the burger icon and a dropdown list menu
+// DESKTOP MENU ELEMENTS
+$desktop-color: #ffffff; // Color of the items text
+$desktop-bg: $link-color-2; // Background of the bar
+$desktop-hover-color: #ffffff; // HOVER STYLE
+$desktop-hover-bg: $link-color-1; // HOVER STYLE
+// TRANSPARENT HEADER
+$transparent-color: #ffffff; // Text color when the navigations is transparent
+$transparent-bg: transparent; // Do not touch, unless you wish to override the normal behavior
+$transparent-hover-color: #ffffff; // Text color on hover
+$transparent-hover-bg: $link-color-1; // Item background
+// SPECIAL HOVER STYLES: These will not work when Mobile only behavior ($mobile-only = true) is set
+    // 01: BOTTOM LINE GROW FROM THE MIDDLE 
+    // 02: CURTAIN FROM THE MIDDLE 
+    // 03: SCALE TO FRONT
+    // 04: SIDE BRACKETS
+$hover-styles: 03;
+
+// -------------------------------  F O R M • S T Y L E S -----------------------------------
+$input-bg: #ffffff; // Background color for the input, textareas, select
+$input-border: #d9d9d9; // Border color
+$input-color: #202122; // Text color
+$input-border-focus: $link-color-1; // Border color on focus state
+$form-gap: 8px; // Space between inputs
+$input-height: 45px; // Height of the inputs
+$textarea-height: 150px; // Height of the textarea
+
+// ----------------------  I N T E R N A L • P A G E S • S T Y LE S -------------------------
+$ip-banner-image-activated: false; // If true, set a background image, if not, just use a background color
+$ip-banner-bg-pattern: false; // Activate pattern
+$ip-pattern-style: 03; // Set a pattern to reduce image noise
+$ip-banner-padding-top: 50px; // The size of the sticky header
+$ip-banner-bg: $link-color-2; // Banner background color
+$ip-title-color: #ffffff; // Text color over the banner
+$ip-banner-height: 40vh; // You can use vh or px
+$ip-banner-min-height: 420px; // Set a min height to avoid overlaps
+
+
+// F I R M • C O M M E N T S
+
+// Modules
+@import 'settings/functions',
+        'settings/mixins',
+        'settings/extends',
+        'settings/layouts';

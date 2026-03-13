@@ -1,0 +1,165 @@
+// B U T T O N S
+
+button,
+input[type=button],
+.btn {
+    @include transition-animation(all, ease-in-out, 0.3s);
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: $btn-roundness;
+    background-color: $btn-bg-1;
+    color: $btn-color-1;
+    font-family: $font-2;
+    font-size: rems(13px);
+    font-weight: bold;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    &.big {
+        padding: 0.8rem 1.8rem;
+        font-size: rems(16px);
+    }
+
+    &.small {
+        padding: 0.2rem 1rem;
+        font-size: rems(12px);
+    }
+
+    &.rounded {
+        border-radius: 30px;
+    }
+
+    &.ghost {
+        border: 2px solid $btn-bg-1;
+        background: transparent;
+        color: $btn-bg-1;
+    }
+
+    &.secondary {
+        background-color: $btn-bg-2;
+        color: $btn-color-2;
+
+        &.ghost {
+            border-color: $btn-bg-2;
+            background-color: transparent;
+            color: $btn-bg-2;
+        }
+    }
+
+    &.third {
+        background-color: $link-color-4;
+        color: $btn-color-1;
+
+        &.ghost {
+            border-color: $link-color-4;
+            background-color: transparent;
+            color: $link-color-4;
+        }
+    }
+
+    &.whatsapp-btn {
+        background-color: #128c7e;
+        
+        &:hover {
+            background-color: #25d366;
+        }
+    }
+
+
+    @if($btn-hover-hue == 'light') {
+
+        &:hover {
+            border-color: lighten($btn-bg-1, 15);
+            background-color: lighten($btn-bg-1, 15);
+            color: $btn-color-1;
+        }
+
+        &.secondary {
+
+            &:hover {
+                background-color: $link-color-1;
+                color: $btn-color-1;
+            }
+
+            &.ghost:hover {
+                border-color: $link-color-1;
+            }
+        }
+
+        &.third {
+
+            &:hover {
+                background-color: lighten($link-color-4, 10);
+                color: $btn-color-1;
+            }
+
+            &.ghost:hover {
+                border-color: lighten($link-color-4, 0);
+            }
+        }
+
+    }
+
+    @elseif($btn-hover-hue == 'dark') {
+
+        &:hover {
+            background-color: darken($btn-bg-1, 10);
+            color: $btn-color-1;
+        }
+
+        &.secondary {
+
+            &:hover {
+                background-color: $link-color-1;
+                color: $btn-color-1;
+            }
+
+            &.ghost:hover {
+                border-color: $link-color-1;
+            }
+        }
+
+        &.third {
+
+            &:hover {
+                background-color: darken($link-color-4, 10);
+                color: $btn-color-1;
+            }
+
+            &.ghost:hover {
+                border-color: darken($link-color-4, 0);
+            }
+        }
+    }
+
+    @include breakpoint(screen $level-2) {
+        
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -3px rgba(#000000, 0.2);
+        }
+    }
+}
+
+.btn-container {
+    display: block;
+    margin-top: 1.4rem;
+    margin-bottom: 0.6rem;
+    text-align: center;
+    
+    .btn {
+        margin-left: 4px;
+        
+        &:first-child {
+            margin-left: 0;
+        }
+    }
+}
+
+// DELETE THIS STYLES
+#buttons {
+    
+    a.btn {
+        margin: 10px;
+    }
+}

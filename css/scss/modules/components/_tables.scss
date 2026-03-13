@@ -1,0 +1,78 @@
+// T A B L E S • S T Y L E S 
+
+table {
+    display: table;
+    width: 100%;
+    min-width: 400px;
+    overflow: horizontal;
+    border-collapse: collapse;
+    margin: 1.2rem 0;
+
+    th,
+    td {
+        padding: 6px 10px;
+        margin: 0;
+    }
+
+    th {
+        padding: 12px;
+        text-align: left;
+    }
+
+    &.bordered {
+            
+        thead{
+            border: 2px solid #d0d0d0;
+            border-width: 2px 0;
+        }
+
+        th,
+        td {
+            border: 1px solid #d0d0d0;
+        }
+    }
+
+    &.striped {
+
+        tbody tr {
+            background-color: #ffffff;
+            
+            &:nth-child(odd) {
+                background-color: #f6f6f6;
+            }
+        }
+
+        thead{
+            border: 2px solid #d0d0d0;
+            border-width: 2px 0;
+        }
+
+        th,
+        td {
+            border-bottom: 1px solid #d0d0d0;
+            
+        }
+    }
+
+    &.mixed {
+        border: 1px solid #d0d0d0;
+        
+        tbody tr {
+            background-color: #ffffff;
+            
+            &:nth-child(odd) {
+                background-color: #f6f6f6;
+            }
+        }
+        
+        thead{
+            border: 2px solid #d0d0d0;
+            border-width: 2px 0;
+        }
+
+        th,
+        td {
+            border: 1px solid #d0d0d0;
+        }
+    }
+}

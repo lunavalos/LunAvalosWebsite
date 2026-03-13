@@ -1,0 +1,63 @@
+
+// Scroll Icon
+$icon-color: $link-color-1;
+$hover-color: white;
+$border-thickness: 2px;
+
+#scroll-icon {
+    position: relative;
+    display: block;
+    margin: 0 auto;
+    width: 15px;
+    height: 25px;
+    border: $border-thickness solid $icon-color;
+    background-color: transparent;
+    border-radius: 8px;
+    text-indent: -9000px;
+    overflow-x: hidden;
+    cursor: pointer !important;
+    transition: ease-in-out 0.2s;
+    transition-property: background-color, border;
+
+    .mousewheel {
+        position: absolute;
+        top: 4px;
+        left: 0;
+        right: 0;
+        margin: auto;
+        width: 2px;
+        height: 4px;
+        border: $border-thickness solid $icon-color;
+        background: transparent;
+        border-radius: 4px;
+        animation: moveMouseWheel infinite 2s;
+        transition: ease-in-out 0.2s;
+        transition-property: background-color, border;
+    }
+
+    &:hover {
+        background-color: $icon-color;
+        // border-color: $hover-color;
+
+        .mousewheel {
+            background-color: $icon-color;
+            border-color: $hover-color;
+        }
+    }
+}
+
+@keyframes moveMouseWheel {
+    
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(8px);
+    }
+    75% {
+        transform: translateY(8px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}

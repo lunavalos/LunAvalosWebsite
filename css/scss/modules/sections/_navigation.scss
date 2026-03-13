@@ -1,0 +1,235 @@
+// N A V I G A T I O N • B A R
+
+
+nav.nav-bar {
+
+    // BURGER BUTTON
+    label[for=toggler] {
+        position: relative;
+        z-index: 2;
+        display: block;
+        float: left;
+        overflow: hidden;
+        width: 50px;
+        height: 50px;
+        margin: 0;
+        text-indent: -30000px;
+        // background-color: rgba(#fff, 0.5);
+        cursor: pointer;
+
+        span {
+            @include transition-animation($_properties: (display top transform));
+
+            position: absolute;
+            top: 12px;
+            left: 10px;
+            width: 30px;
+            height: 5px;
+            background-color: $top-color;
+
+            &:first-child {
+
+                top: 22px;
+            }
+
+            &:last-child {
+
+                top: 32px;
+            }
+        }
+
+        .scrolled & {
+
+            span {
+                background-color: $desktop-color;
+            }
+        }
+
+        &.active {
+
+            span:nth-child(2) {
+                top: 22px;
+
+                display: block;
+                transform: rotate(45deg);
+            }
+
+            span:first-child { left: 50%; width: 0;  }
+
+            span:last-child {
+                top: 22px;
+
+                display: block;
+                transform: rotate(-45deg);
+            }
+        }
+
+        .s-transparent & {
+
+            span {
+                background-color: $transparent-color;
+            }
+
+        }
+        .scrolled.s-transparent & {
+
+            span {
+                background-color: $desktop-color;
+            }
+        }
+    }
+
+    #toggler {
+        display: none;
+    }
+
+// MENU
+    ul.nav-items {
+        position: absolute;
+        z-index: 1;
+        top: 100%;
+        right: 0;
+        display: flex;
+        opacity: 0;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-start;
+        width: auto;
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+        border-radius: 5px;
+        list-style-type: none !important;
+        transition: transform 0.4s ease-in-out 0.05s, opacity 0.35s ease-in-out 0.05s;
+        transform: translateY(-150%);
+
+
+        li {
+            flex-basis: 100%;
+            width: 100%;
+
+            a {
+                @include transition-animation(background);
+                display: block;
+                padding: 15px;
+                border-bottom: 1px solid darken($dropdown-bg, 10);
+                background-color: $dropdown-bg;
+                color: $dropdown-color;
+                font-family: $nav-font;
+                font-weight: $f-weight;
+                text-decoration: none;
+
+                span {
+                    position: relative;
+                    z-index: 2;
+                }
+
+                &:hover {
+                    background-color: $dropdown-hover-bg;
+                    color: $dropdown-hover-color;
+                }
+            }
+
+            &:first-child a {
+                border-radius: 5px 5px 0 0;
+            }
+
+            &:last-child a {
+                border: 0;
+                border-radius: 0 0 5px 5px;
+            }
+        }
+
+        &.opened {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @if($mobile-only == false) {
+
+        @include breakpoint(screen $mobile-breakpoint) {
+
+            @include navigation-hover($hover-styles, $desktop-hover-bg, $desktop-hover-color);
+
+            label[for='toggler'] {
+                display: none;
+            }
+
+            ul.nav-items {
+                position: relative;
+                top: auto;
+                right: auto;
+                display: grid;
+                opacity: 1;
+                background-color: transparent;
+                transform: none;
+                grid-template-columns: repeat($items, 1fr);
+
+                li {
+                    width: auto;
+
+                    a {
+                        position: relative;
+                        padding: 15px 18px;
+                        border: 0;
+                        background-color: transparent;
+                        color: $desktop-color;
+                        font-size: 13 / 16 * 1rem;
+                        text-align: center;
+                        text-transform: uppercase;
+                    }
+
+                    &:first-child a,
+                    &:last-child a {
+                        border-radius: 0;
+                    }
+                }
+            }
+
+            .scrolled & {
+
+                ul.nav-items li a {
+                    color: $desktop-color;
+                    
+                    &:hover {
+                        color: $desktop-hover-color;
+                    }
+                }
+            }
+
+            .s-transparent & {
+                @include navigation-hover($hover-styles, $transparent-hover-bg, $transparent-hover-color);
+
+                ul.nav-items li {
+
+                    a {
+                        background-color: $transparent-bg;
+                        color: $transparent-color;
+
+                        &:hover {
+                            background: $transparent-hover-bg;
+                            color: $transparent-hover-color;
+                        }
+                    }
+                }
+            }
+
+            .scrolled.s-transparent & {
+
+                ul.nav-items li {
+
+                    a {
+                        color: $desktop-color;
+
+                        &:hover {
+                            background: $desktop-hover-bg;
+                            color: $desktop-hover-color;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

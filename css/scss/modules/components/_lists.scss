@@ -1,0 +1,37 @@
+//  L I S T S
+
+.icon-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 1rem auto;
+    
+    .li {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: stretch;
+        min-height: 2rem;
+        
+        
+        .list-icon {
+            flex-basis: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            flex-direction: row;
+            justify-content: flex-end;
+            align-items: flex-start;
+            padding-top: 0.3rem;
+        }
+
+        .list-content {
+            flex-basis: calc(100% - 25px);
+            display: flex;
+            flex-wrap: wrap;
+            flex-direction: row;
+            justify-content: flex-start;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+    }
+}

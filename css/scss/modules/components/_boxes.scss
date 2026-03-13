@@ -1,0 +1,77 @@
+// B O X E S
+
+$txt-color: #202020;
+$bg-color: #fafafa;
+$border-color: #efefef;
+$border-radius: 3px;
+$padding: 2rem;
+
+$dark-txt-color: #ffffff;
+$dark-bg-color: darken($bg-color, 80);
+$dark-border-color: darken($border-color, 70);
+
+
+$light-txt-color: #333;
+$light-bg-color: lighten($bg-color, 80);
+$light-border-color: lighten($border-color, 70);
+
+.box {
+    padding: $padding;
+    border: 1px solid $border-color;
+    border-radius: $border-radius;
+    margin-bottom: $base-gap;
+    background-color: $bg-color;
+    color: $txt-color;
+
+    &.dark {
+        border-color: $dark-border-color;
+        background-color: $dark-bg-color;
+        color: $dark-txt-color;
+    }
+
+    &.light {
+        border-color: $border-color;
+        background-color: $light-bg-color;
+        color: $light-txt-color;
+    }
+
+    &.shadowed {
+        box-shadow: 0 0 3px 0px rgba(#000000, 0.07);
+    }
+
+    &.transparent {
+        border: 0;
+        background: transparent;
+        color: $light-txt-color;
+    }
+
+    &.bluecard {
+        background-color: $link-color-2;
+        color: #ffffff;
+        border-color: $link-color-2;
+    }
+
+    &.box-narrow {
+        padding: 50px 30px;
+        margin-bottom: 0;
+
+        @include breakpoint(screen 750px) {
+            padding: 25px 30px;
+        }
+    }
+
+    &.box-ultranarrow {
+        padding: 20px 10px;
+        margin-bottom: 0;
+
+        @include breakpoint(screen 750px) {
+            padding: 10px 5px;
+        }
+    }
+
+    img {
+        display: block;
+        max-width: 100%;
+        margin: 0 auto;
+    }
+}

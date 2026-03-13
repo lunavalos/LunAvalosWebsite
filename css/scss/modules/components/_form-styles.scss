@@ -1,0 +1,208 @@
+// F O R M S • S T Y L E S
+
+.subscribeform {
+    display: grid;
+    grid-gap: $form-gap;
+    grid-template-areas:
+        "sub-name"
+        "sub-email"
+        "sub-submit";
+    grid-template-rows: repeat(3);
+    
+    .input {
+        height: $input-height;
+    }
+
+    .sub-name {
+        grid-area: sub-name;
+    }
+
+    .sub-email {
+        grid-area: sub-email;
+    }
+
+    .sub-submit {
+        grid-area: sub-submit;
+        text-align: center;
+        
+        .btn {
+            width: 100%;
+        }
+    }
+
+    @include breakpoint(screen $level-3) {
+        
+        grid-template-areas:
+            "sub-name sub-email"
+            "sub-submit sub-submit";
+            
+        grid-template-columns: 2;
+        grid-template-rows: 2;
+    }
+
+
+}
+
+// .contactform {
+//     display: grid;
+//     grid-gap: $form-gap;
+//     grid-template-areas:
+//         "name"
+//         "email"
+//         "phone"
+//         "message"
+//         "button"
+//         "result";
+//     grid-template-rows: repeat(3, $input-height) $textarea-height repeat(2, $input-height);
+
+//     .name {
+//         grid-area: name;
+//     }
+
+//     .email {
+//         grid-area: email;
+//     }
+
+//     .phone {
+//         grid-area: phone;
+//     }
+
+//     .textarea {
+//         grid-area: message;
+//     }
+
+//     .btn-container {
+//         margin: auto;
+//         grid-area: button;
+//     }
+
+//     .result {
+//         grid-area: result;
+//     }
+    
+//     @include breakpoint(screen $level-2) {
+//         max-width: 600px;
+//         margin: 0 auto;
+
+//         &.two-cols {
+//             max-width: $level-3;
+//             grid-template-areas:
+//                 "name message"
+//                 "email message"
+//                 "phone message"
+//                 "button button"
+//                 "result result";
+//             grid-template-columns: repeat(2, 1fr);
+//             grid-template-rows: repeat(4, $input-height) 1fr;
+//         }
+
+//         &.three-cols {
+//             max-width: $level-3;
+//             grid-template-areas:
+//                 "name email phone"
+//                 "message message message"
+//                 "button button button"
+//                 "result result result";
+//             grid-template-columns: repeat(3, 1fr);
+//             grid-template-rows: $input-height $textarea-height 1fr 1fr;
+//         }
+//     }
+// }
+
+.input,
+.textarea {
+    position: relative;
+    color: $input-color;
+
+    label {
+        display: none;
+        margin-bottom: 5px;
+    }
+}
+
+.textarea {
+    min-height: $textarea-height;
+    
+    textarea {
+        min-height: $textarea-height;
+    }
+}
+
+input[type='text'],
+input[type='email'],
+input[type='tel'] {
+    height: 100%;
+    padding: 6px 10px;
+    outline: none !important;
+    color: #202020;
+
+    &::placeholder {
+        color: #9a9a9a;
+    }
+
+    &:focus {
+        outline: none;
+    }
+}
+
+textarea {
+    height: 100%;
+    padding: 6px 10px;
+    outline: none;
+    color: #202020;
+    resize: none;
+
+    &::placeholder {
+        color: #9a9a9a !important;
+    }
+
+    &:focus {
+        outline: none;
+    }
+}
+
+input[type='send'],
+button {
+    outline: none !important;
+    cursor: pointer;
+}
+
+input,
+textarea {
+    display: block;
+    width: 100%;
+    border: 1px solid $input-border;
+    background-color: $input-bg;
+    color: inherit;
+    
+
+    &::placeholder {
+        color: lighten($input-color, 12);
+    }
+
+    &:focus {
+        border-color: $input-border-focus;
+    }
+}
+
+.result {
+    height: 31px;
+    margin-top: 1em;
+    font-size: rems(14px);
+    font-style: italic;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.input_wrong {
+    background-color: lighten(red, 45);
+    border-color: lighten(red, 20);
+}
+
+.error-msg {
+    color: #dd1e25;
+}
+
+.thank-you-msg {
+    color: #8bcc8a;
+}

@@ -1,0 +1,80 @@
+// F A S T • C A L L • E L E M E N T
+$append-height: 80px;
+$vw-font-bp: 380px;
+
+// .fast-call-activated .stripe,
+.fast-call-activated #footer {
+    padding-bottom: $append-height + 40px;
+}
+
+.fast-call {
+    position: fixed;
+    z-index: 1000;
+    bottom: 0;
+    left: 14px;
+    display: block;
+    width: auto;
+    height: $append-height;
+    background-color: transparent;
+    
+    &.two-btns {
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: stretch;
+        
+        .btn {
+            margin-right: 8px;
+        }
+    }
+
+    // &.hidden {
+    //     display: none;
+    // }
+    
+    .btn {
+        position: relative;
+        width: 50px;
+        height: 50px;
+        padding: 0;
+        display: block;
+        vertical-align: middle;
+        align-items: center;
+        background-color: $link-color-1;
+
+        span,
+        svg,
+        img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            margin: auto;
+            max-width: 60%;
+            max-height: 60%;
+        }
+
+        &:hover {
+            background-color: lighten($link-color-1, 10);
+        }
+
+        &.whatsapp-btn {
+            background-color: #128c7e;
+            
+            &:hover {
+                background-color: #25d366;
+            }
+        }
+    }
+
+
+    
+    @include breakpoint(screen 480px) {
+        
+        .btn {
+            width: 60px;
+            height: 60px;
+        }
+    }
+}

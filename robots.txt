@@ -1,0 +1,7 @@
+User-Agent: *
+
+Disallow: /css/scss/
+Disallow: /js/
+Allow: /js/site.min.js
+
+Sitemap: https://lunavalos.com/sitemap.xml

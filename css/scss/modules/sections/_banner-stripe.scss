@@ -1,0 +1,141 @@
+// B A N N E R • S T R I P E
+$stripe-padding: 120px;
+$banners-number: 1;
+$pattern-bg: false;
+$banner-height: 50vh; // OPTIONAL: auto is default but you can use vh or px 
+$text-color: #ffffff;
+
+.banner-stripe {
+    position: relative;
+    height: $banner-height;
+    padding: $stripe-padding $base-gap;
+
+    .banner-wrapper {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        height: 100%;
+        color: $text-color;
+        font-family: $font-2;
+    }
+
+    @if($pattern-bg == true ) {
+        &:before {
+            @extend %pattern;
+        }
+    }
+}
+    
+@if ($banners-number > 1) {
+
+    @for $d from 1 through $banners-number {
+
+        #banner-stripe-#{$d} {
+            background: image-url('banner/0#{$d}/xsmall.jpg') no-repeat center center;
+            background-size: cover;
+            background-attachment: fixed;
+            
+            @include breakpoint(screen 420px) {
+                background: image-url('banner/0#{$d}/small.jpg') no-repeat center center;
+                background-size: cover;
+                background-attachment: fixed;    
+            }
+
+            @include breakpoint(screen 690px) {
+                background: image-url('banner/0#{$d}/half.jpg') no-repeat center center;
+                background-size: cover;
+                background-attachment: fixed;    
+            }
+
+            @include breakpoint(screen 960px) {
+                background: image-url('banner/0#{$d}/full.jpg') no-repeat center center;
+                background-size: cover;
+                background-attachment: fixed;    
+            }
+        }
+    }
+} @else {
+    #banner-stripe-01 {
+        background: image-url('banner/01/xsmall.jpg') no-repeat center center;
+        background-size: cover;
+        background-attachment: fixed;
+        
+        @include breakpoint(screen 420px) {
+            background: image-url('banner/01/small.jpg') no-repeat center center;
+            background-size: cover;
+            background-attachment: fixed;    
+        }
+
+        @include breakpoint(screen 690px) {
+            background: image-url('banner/01/half.jpg') no-repeat center center;
+            background-size: cover;
+            background-attachment: fixed;    
+        }
+
+        @include breakpoint(screen 960px) {
+            background: image-url('banner/01/full.jpg') no-repeat center center;
+            background-size: cover;
+            background-attachment: fixed;    
+        }
+    }
+}
+
+html.webp {
+    
+    @if ($banners-number > 1) {
+
+        @for $d from 1 through $banners-number {
+
+            #banner-stripe-#{$d} {
+                background: image-url('banner/0#{$d}/xsmall.webp') no-repeat center center;
+                background-size: cover;
+                background-attachment: fixed;
+                
+                @include breakpoint(screen $level-2) {
+                    background: image-url('banner/0#{$d}/small.webp') no-repeat center center;
+                    background-size: cover;
+                    background-attachment: fixed;    
+                }
+
+                @include breakpoint(screen $level-3) {
+                    background: image-url('banner/0#{$d}/half.webp') no-repeat center center;
+                    background-size: cover;
+                    background-attachment: fixed;    
+                }
+
+                @include breakpoint(screen $level-4) {
+                    background: image-url('banner/0#{$d}/full.webp') no-repeat center center;
+                    background-size: cover;
+                    background-attachment: fixed;    
+                }
+            }
+        }
+    } @else {
+        #banner-stripe-01 {
+            background: image-url('banner/01/xsmall.webp') no-repeat center center;
+            background-size: cover;
+            background-attachment: fixed;
+            
+            @include breakpoint(screen $level-2) {
+                background: image-url('banner/01/small.webp') no-repeat center center;
+                background-size: cover;
+                background-attachment: fixed;    
+            }
+
+            @include breakpoint(screen $level-3) {
+                background: image-url('banner/01/half.webp') no-repeat center center;
+                background-size: cover;
+                background-attachment: fixed;    
+            }
+
+            @include breakpoint(screen $level-4) {
+                background: image-url('banner/01/full.webp') no-repeat center center;
+                background-size: cover;
+                background-attachment: fixed;    
+            }
+        }
+    }
+}

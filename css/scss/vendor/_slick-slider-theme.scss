@@ -1,0 +1,211 @@
+// S L I C K • S L I D E R
+
+$controls-color: #e0e0e0;
+$controls-hover: $btn-bg-1;
+
+
+.slick-slider {
+    position: relative;
+    display: block;
+    box-sizing: border-box;
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    -ms-touch-action: pan-y;
+    touch-action: pan-y;
+    -webkit-touch-callout: none;
+}
+.slick-list {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    padding: 0;
+    margin: 0;
+
+    &:focus {
+        outline: none;
+    }
+
+    &.dragging {
+        cursor: pointer;
+        cursor: hand;
+    }
+}
+.slick-slider .slick-track,
+.slick-slider .slick-list {
+    -webkit-transform: translate3d(0, 0, 0);
+    -moz-transform: translate3d(0, 0, 0);
+    -ms-transform: translate3d(0, 0, 0);
+    -o-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
+}
+
+.slick-track {
+    position: relative;
+    top: 0;
+    left: 0;
+    display: block;
+    margin-right: auto;
+    margin-left: auto;
+
+    &:before,
+    &:after {
+        display: table;
+        content: "";
+    }
+
+    &:after {
+        clear: both;
+    }
+
+    .slick-loading & {
+        visibility: hidden;
+    }
+}
+.slick-slide {
+    position: relative;
+    display: none;
+
+    float: left;
+    height: 100%;
+    min-height: 1px;
+    outline: none !important;
+
+    [dir="rtl"] & {
+        float: right;
+    }
+    img {
+        display: block;
+    }
+    &.slick-loading img {
+        display: none;
+    }
+
+    &.dragging img {
+        pointer-events: none;
+    }
+
+    .slick-initialized & {
+        display: block;
+    }
+
+    .slick-loading & {
+        visibility: hidden;
+    }
+
+    .slick-vertical & {
+        display: block;
+        height: auto;
+        border: 1px solid transparent;
+    }
+}
+
+.slick-list {
+    margin: 0 40px;
+}
+
+.slick-arrow {
+    position: absolute;
+    top: calc(50% - 40px);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    padding: 5px 10px;
+    font-family: 'Roboto', sans-serif;
+    cursor: pointer;
+    color: $controls-color;
+
+    &:hover {
+        color: $controls-hover;
+    }
+
+    &:before {
+        font-size: 5rem;
+    }
+
+    &.prev {
+        left: 0;
+        transform: translate(-50%, -50%);
+
+        &:before {
+            content: '\2039';
+        }
+    }
+
+    &.next {
+        right: 0;
+        transform: translate(50%, -50%);
+
+        &:before {
+            content: '\203A';
+        }
+    }
+
+    @include breakpoint(screen 750px) {
+
+        &:before {
+            font-size: 4rem;
+        }
+
+        // &.prev {
+        //     transform: translate(-80%, -50%);
+        // }
+
+        // &.next {
+        //     transform: translate(80%, -50%);
+        // }
+
+    }
+}
+
+.slick-arrow.slick-hidden {
+    display: none;
+}
+
+.slick-dots {
+    display: flex !important;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    list-style-type: none;
+
+    li {
+        position: relative;
+        list-style-type: none;
+
+        button {
+            overflow: hidden;
+            padding: 20px 16px;
+            border: 0;
+            background: transparent;
+            text-indent: -90000px;
+            outline: none !important;
+            cursor: pointer;
+
+            &:before {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                width: 10px;
+                height: 10px;
+                border-radius: 50%;
+                background-color: $controls-color;
+                transform: translate(-50%, -50%);
+                content: '';
+            }
+        }
+
+        &.slick-active {
+
+            button:before {
+                background-color: $controls-hover;
+            }
+        }
+    }
+}
